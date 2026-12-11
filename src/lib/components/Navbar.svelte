@@ -154,7 +154,7 @@
 			<div class="mobile-drawer-header">
 				<div class="drawer-header-brand">
 					<span class="mobile-nav-title">Menu Navigasi</span>
-					<span class="status-live-tag"> Buka 09.00 – 21.00 </span>
+					<span class="status-live-tag">Buka 09.00 – 21.00</span>
 				</div>
 				<button
 					type="button"
@@ -238,21 +238,6 @@
 
 			<!-- Bottom Sticky Actions -->
 			<div class="mobile-drawer-footer">
-				<button
-					type="button"
-					class="mobile-cart-action"
-					onclick={() => {
-						closeMobileMenu();
-						toggleCart();
-					}}
-				>
-					<span class="m-cart-left">
-						<AppIcon name="shopping-bag" />
-						<span>Keranjang Belanja</span>
-					</span>
-					<span class="m-cart-badge">{$cartCount} Item</span>
-				</button>
-
 				<a
 					href="https://wa.me/{storeInfo.whatsappNumber}?text=Halo%20Kedai%20Mie%20Mamaw,%20saya%20mau%20pesan"
 					target="_blank"
@@ -588,8 +573,8 @@
 		bottom: 0;
 		height: 100vh;
 		height: 100dvh;
-		width: 88vw;
-		max-width: 360px;
+		width: 92vw;
+		max-width: 380px;
 		background: #ffffff;
 		border-top-left-radius: 20px;
 		border-bottom-left-radius: 20px;
@@ -612,8 +597,9 @@
 
 	.drawer-header-brand {
 		display: flex;
-		align-items: center;
-		gap: 0.65rem;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.38rem;
 		min-width: 0;
 	}
 
@@ -667,9 +653,10 @@
 		flex: 1;
 		overflow-y: auto;
 		overscroll-behavior: contain;
-		padding: 0.85rem 1.15rem;
+		padding: 1rem 1.15rem;
 		display: flex;
 		flex-direction: column;
+		gap: 0.25rem;
 	}
 
 	.mobile-links-list {
@@ -777,11 +764,11 @@
 	}
 
 	.drawer-nav-group {
-		margin-bottom: 1.15rem;
+		margin-bottom: 0;
 	}
 
 	.drawer-location-card {
-		margin-top: auto;
+		margin-top: 0.9rem;
 		background: linear-gradient(135deg, #fffdf9 0%, #faf5ed 100%);
 		border: 1px solid rgba(245, 185, 66, 0.35);
 		border-radius: var(--radius-lg);
@@ -882,50 +869,6 @@
 		flex-direction: column;
 		gap: 0.55rem;
 		flex-shrink: 0;
-	}
-
-	.mobile-cart-action {
-		background: var(--color-brand-red);
-		color: white;
-		border: none;
-		height: 44px;
-		padding: 0 1rem;
-		border-radius: var(--radius-md);
-		font-weight: 750;
-		font-size: 0.88rem;
-		font-family: inherit;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		cursor: pointer;
-		box-shadow: var(--shadow-xs);
-		transition: background-color var(--transition-fast);
-		box-sizing: border-box;
-	}
-
-	.mobile-cart-action:active {
-		transform: scale(0.98);
-	}
-
-	.m-cart-left {
-		display: flex;
-		align-items: center;
-		gap: 0.45rem;
-	}
-
-	.m-cart-left :global(.app-icon) {
-		font-size: 1rem;
-	}
-
-	.m-cart-badge {
-		background: rgba(255, 255, 255, 0.22);
-		border: 1px solid rgba(255, 255, 255, 0.3);
-		padding: 0.2rem 0.55rem;
-		border-radius: var(--radius-full);
-		font-size: 0.72rem;
-		font-weight: 800;
-		line-height: 1;
-		white-space: nowrap;
 	}
 
 	.mobile-wa-action {
