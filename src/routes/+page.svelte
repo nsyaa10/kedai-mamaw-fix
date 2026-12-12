@@ -29,7 +29,7 @@
 		...menuItems.filter(
 			(item) =>
 				!favoriteItems.some((f) => f.id === item.id) &&
-				(item.id === 'mie-ramen' || item.id === 'bakso-urat-keju-chilli-oil')
+				(item.id === 'mie-ramen' || item.id === 'wonton-goreng-chilli-oil')
 		)
 	];
 
@@ -92,7 +92,7 @@
 				<div class="hero-location-eyebrow">
 					<span class="eyebrow-loc">
 						<AppIcon name="map-pin" />
-						<span>Gerbang Jayasampurna, Bekasi</span>
+						<span>{storeInfo.shortAddress}</span>
 					</span>
 					<span class="eyebrow-sep" aria-hidden="true">•</span>
 					<span class="eyebrow-hours">Buka 09.00–21.00 WIB</span>
@@ -109,12 +109,9 @@
 
 			<div class="hero-body-group" use:heroEntrance={{ delay: 0.14, y: 20 }}>
 				<p class="hero-description">
-					Nikmati aneka olahan mie dengan racikan minyak cabai aromatik
-					khas Mamaw, wonton chili oil lembut, bakso urat keju mercon
-					lumer, dan udang rambutan super renyah. Bebas atur tingkat
-					pedasmu dari <strong class="text-nowrap"
-						>Level 1 sampai 10!</strong
-					>
+					Nikmati aneka olahan mie, wonton chilli oil, dimsum keju lumer,
+					lumpia udang, dan camilan renyah khas Mamaw. Untuk menu pedas,
+					pilih tingkat kepedasan sesuai selera.
 				</p>
 
 				<div class="hero-cta-group">
@@ -457,11 +454,11 @@
 <section id="lokasi" class="location-section">
 	<div class="section-container">
 		<div class="section-header" use:scrollReveal>
-			<span class="section-tag">KUNJUNGI KAMI</span>
+			<span class="section-tag">AREA LAYANAN &amp; PEMESANAN</span>
 			<h2 class="section-title">Lokasi &amp; Jam Operasional</h2>
 			<p class="section-subtitle">
-				Mampir langsung untuk makan di tempat bersama teman atau pesan
-				bungkus bawa pulang ke rumah.
+				Kami hanya melayani pesan antar atau ambil pesanan di rumah.
+				Belum tersedia layanan makan di tempat (dine-in).
 			</p>
 		</div>
 
@@ -486,7 +483,7 @@
 				</div>
 				<iframe
 					src={storeInfo.mapEmbedUrl}
-					title="Peta Lokasi Kedai Mie Mamaw di Jayasampurna"
+					title="Peta Lokasi Kedai Mie Mamaw di Ciantra, Cikarang Selatan"
 					allowfullscreen=""
 					loading="lazy"
 					class="map-iframe"
@@ -714,10 +711,6 @@
 		margin-bottom: 2.25rem;
 		max-width: 580px;
 		text-wrap: pretty;
-	}
-
-	.text-nowrap {
-		white-space: nowrap;
 	}
 
 	.hero-cta-group {

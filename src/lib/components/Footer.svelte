@@ -17,8 +17,8 @@
 				</div>
 			</a>
 			<p class="footer-desc">
-				Nikmati sensasi pedas gurih khas Kedai Mie Mamaw. Diracik dengan minyak cabai aromatik homemade,
-				mie kenyal berkualitas, serta aneka topping wonton, bakso keju mercon, dan udang rambutan super renyah!
+				Nikmati sensasi pedas gurih khas Kedai Mie Mamaw dengan mie kenyal,
+				wonton chilli oil, dimsum keju lumer, lumpia udang, dan camilan renyah.
 			</p>
 			<div class="footer-badges">
 				<span class="badge-item"><AppIcon name="shield-check" /> 100% Halal</span>
@@ -41,8 +41,8 @@
 				<div class="schedule-item">
 					<div class="sched-icon"><AppIcon name="building-store" /></div>
 					<div>
-						<strong>Makan di Tempat &amp; Bungkus</strong>
-						<p>Melayani Dine-in, Take Away &amp; Delivery</p>
+						<strong>Pesan Antar &amp; Ambil di Rumah</strong>
+						<p>Tidak melayani makan di tempat (dine-in).</p>
 					</div>
 				</div>
 			</div>

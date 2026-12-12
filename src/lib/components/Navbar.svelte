@@ -40,8 +40,7 @@
 <div class="top-announcement">
 	<div class="top-announcement-content">
 		<span class="announcement-main-text"
-			>Buka Setiap Hari: <strong>09.00 - 21.00 WIB</strong> • Gerbang Jayasampurna,
-			Bekasi</span
+			>Buka Setiap Hari: <strong>09.00 - 21.00 WIB</strong> • {storeInfo.shortAddress}</span
 		>
 		<span class="announcement-info-badge"
 			>100% Halal &amp; Dimasak Fresh</span
@@ -197,7 +196,7 @@
 							>
 							<div class="mobile-link-text">
 								<strong>Menu Lengkap</strong>
-								<small>Katalog olahan mie, wonton &amp; bakso</small>
+								<small>Katalog mie, wonton, dimsum &amp; camilan</small>
 							</div>
 							<AppIcon name="chevron-right" class="link-arrow" />
 						</a>

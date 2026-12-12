@@ -10,7 +10,7 @@
 	// Tailor vapor intensity & warmth to each dish type so motion feels natural to the food
 	let dishMood = $derived.by(() => {
 		if (category === 'udang') return 'crispy';
-		if (id === 'wonton-soup' || id === 'mie-ramen' || category === 'bakso') return 'steamy';
+		if (id === 'mie-ramen') return 'steamy';
 		return 'aromatic';
 	});
 </script>

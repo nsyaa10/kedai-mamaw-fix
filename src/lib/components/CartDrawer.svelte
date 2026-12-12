@@ -16,9 +16,10 @@
 	const MAX_ADDR_LEN = 160;
 
 	let customerName = $state('');
-	let orderType = $state('Bawa Pulang (Take Away)');
+	let orderType = $state('Pesan Antar (Delivery)');
 	let customerAddress = $state('');
 	let showValidation = $state(false);
+	let isDelivery = $derived(orderType === 'Pesan Antar (Delivery)');
 
 	let nameInputEl = $state(null);
 	let addrInputEl = $state(null);
@@ -32,7 +33,7 @@
 			: ''
 	);
 	let addressError = $derived(
-		showValidation && addrTrimmed.length < 5
+		showValidation && isDelivery && addrTrimmed.length < 5
 			? 'Isi alamat lengkap dulu (min. 5 huruf)'
 			: ''
 	);
@@ -56,7 +57,7 @@
 	function handleCheckout() {
 		if ($cart.length === 0) return;
 
-		if (nameTrimmed.length < 2 || addrTrimmed.length < 5) {
+		if (nameTrimmed.length < 2 || (isDelivery && addrTrimmed.length < 5)) {
 			showValidation = true;
 
 			const targetEl = nameTrimmed.length < 2 ? nameInputEl : addrInputEl;
@@ -70,7 +71,7 @@
 		const url = generateWhatsAppCheckoutUrl($cart, {
 			name: nameTrimmed,
 			type: orderType,
-			address: addrTrimmed
+			address: isDelivery ? addrTrimmed : ''
 		});
 		window.open(url, '_blank', 'noopener,noreferrer');
 	}
@@ -196,7 +197,11 @@
 							<AppIcon name="user-edit" />
 							<h4>Data Pemesan <span class="req-star" aria-hidden="true">*</span></h4>
 						</div>
-						<p class="info-box-desc">Lengkapi nama dan alamat sebelum kirim pesanan.</p>
+						<p class="info-box-desc">
+							{isDelivery
+								? 'Lengkapi nama dan alamat tujuan sebelum kirim pesanan.'
+								: 'Lengkapi nama pemesan. Alamat tidak diperlukan untuk ambil pesanan.'}
+						</p>
 
 						<div class="form-group">
 							<div class="label-row">
@@ -226,37 +231,37 @@
 						<div class="form-group">
 							<label for="ordType">Jenis Pesanan <span class="req-star">*</span></label>
 							<select id="ordType" bind:value={orderType} class="input-field select-field">
-								<option value="Bawa Pulang (Take Away)">Bawa Pulang (Take Away)</option>
-								<option value="Makan di Tempat (Dine In)">Makan di Tempat (Dine In)</option>
-								<option value="Antar / Delivery">Antar / Delivery</option>
-								<option value="Frozen Food (Kemasan Beku)">Frozen Food (Kemasan Beku)</option>
+								<option value="Pesan Antar (Delivery)">Pesan Antar (Delivery)</option>
+								<option value="Ambil Pesanan di Rumah">Ambil Pesanan di Rumah</option>
 							</select>
 						</div>
 
-						<div class="form-group">
-							<div class="label-row">
-								<label for="custAddr">Alamat Lengkap <span class="req-star">*</span></label>
-								<span class="char-counter">{customerAddress.length}/{MAX_ADDR_LEN}</span>
+						{#if isDelivery}
+							<div class="form-group">
+								<div class="label-row">
+									<label for="custAddr">Alamat Lengkap <span class="req-star">*</span></label>
+									<span class="char-counter">{customerAddress.length}/{MAX_ADDR_LEN}</span>
+								</div>
+								<textarea
+									id="custAddr"
+									rows="2"
+									maxlength={MAX_ADDR_LEN}
+									required
+									bind:this={addrInputEl}
+									bind:value={customerAddress}
+									placeholder="Contoh: Perumahan Taman Cikarang Indah 2, Ciantra"
+									class="input-field textarea-field"
+									class:input-error={Boolean(addressError)}
+									aria-invalid={Boolean(addressError)}
+									aria-describedby={addressError ? 'custAddrError' : undefined}
+								></textarea>
+								{#if addressError}
+									<span id="custAddrError" class="field-error-msg">
+										<AppIcon name="alert-circle" /> {addressError}
+									</span>
+								{/if}
 							</div>
-							<textarea
-								id="custAddr"
-								rows="2"
-								maxlength={MAX_ADDR_LEN}
-								required
-								bind:this={addrInputEl}
-								bind:value={customerAddress}
-								placeholder="Contoh: Perum Jayasampurna Blok B No. 12, Bekasi"
-								class="input-field textarea-field"
-								class:input-error={Boolean(addressError)}
-								aria-invalid={Boolean(addressError)}
-								aria-describedby={addressError ? 'custAddrError' : undefined}
-							></textarea>
-							{#if addressError}
-								<span id="custAddrError" class="field-error-msg">
-									<AppIcon name="alert-circle" /> {addressError}
-								</span>
-							{/if}
-						</div>
+						{/if}
 					</div>
 				{/if}
 			</div>

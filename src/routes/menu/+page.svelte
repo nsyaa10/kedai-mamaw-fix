@@ -46,17 +46,17 @@
 	<title>Menu Lengkap - {storeInfo.name}</title>
 	<meta
 		name="description"
-		content="Jelajahi 10 menu spesial Kedai Mie Mamaw: Mie Jeubew, Mie Ramen, Wonton Chilli Oil, Bakso Urat Keju Mercon, dan Udang Rambutan. Pesan cepat via WhatsApp!"
+		content="Jelajahi {menuItems.length} menu Kedai Mie Mamaw: mie, wonton chilli oil, dimsum keju lumer, lumpia udang, dan mix platter. Pesan cepat via WhatsApp!"
 	/>
 	<meta property="og:title" content="Menu Lengkap - {storeInfo.name}" />
 	<meta
 		property="og:description"
-		content="10 pilihan mie pedas gurih level 1-10, wonton chili oil, udang rambutan, dan bakso keju mercon. {storeInfo.tagline}"
+		content="{menuItems.length} pilihan mie, wonton, dimsum, lumpia udang, dan mix platter. {storeInfo.tagline}"
 	/>
 	<meta name="twitter:title" content="Menu Lengkap - {storeInfo.name}" />
 	<meta
 		name="twitter:description"
-		content="10 pilihan mie pedas gurih level 1-10, wonton chili oil, udang rambutan, dan bakso keju mercon."
+		content="{menuItems.length} pilihan mie, wonton, dimsum, lumpia udang, dan mix platter."
 	/>
 </svelte:head>
 
@@ -85,7 +85,7 @@
 				<input
 					type="text"
 					bind:value={searchQuery}
-					placeholder="Cari mie jeubew, wonton, bakso, udang..."
+					placeholder="Cari mie, wonton, dimsum, lumpia udang..."
 					class="search-input"
 					aria-label="Cari menu makanan"
 				/>
@@ -481,7 +481,7 @@
 		display: grid;
 		grid-template-columns:
 			minmax(190px, 1.15fr)
-			repeat(4, minmax(150px, 1fr));
+			repeat(5, minmax(150px, 1fr));
 		align-items: center;
 		gap: 0.65rem;
 		width: 100%;

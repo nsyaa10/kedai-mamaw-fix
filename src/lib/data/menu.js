@@ -2,8 +2,9 @@ export const categories = [
 	{ id: 'all', name: 'Semua Menu', icon: 'tools-kitchen-2' },
 	{ id: 'mie', name: 'Aneka Mie', icon: 'bowl-chopsticks', title: 'Zona Resmi Pencinta Mie MAMAW!' },
 	{ id: 'pangsit', name: 'Pangsit & Wonton', icon: 'dumpling', title: 'Bukan Pangsit Biasa, Ini Pangsit Legenda!' },
-	{ id: 'udang', name: 'Dimsum & Udang', icon: 'fish', title: 'Rasa Udang MAMAW? Auto Candu!' },
-	{ id: 'bakso', name: 'Bakso Juara', icon: 'flame', title: 'MAMAW Bakso — Isi Hari Makan Baso Rasa Juara!' }
+	{ id: 'dimsum', name: 'Dimsum', icon: 'dumpling', title: 'Dimsum Keju Lumer, Renyah di Luar!' },
+	{ id: 'udang', name: 'Olahan Udang', icon: 'fish', title: 'Rasa Udang MAMAW? Auto Candu!' },
+	{ id: 'camilan', name: 'Aneka Camilan', icon: 'basket', title: 'Camilan Gurih untuk Teman Santai!' }
 ];
 
 export const menuItems = [
@@ -68,18 +69,6 @@ export const menuItems = [
 		desc: 'Pangsit rebus isi daging ayam pilihan, disiram minyak cabai khas Mamaw yang wangi dan pedasnya nampol! Gurih, pedas, dan nagih dalam satu suapan! Memiliki Level Kepedasan 1-5.'
 	},
 	{
-		id: 'wonton-soup',
-		name: 'Wonton Soup',
-		price: 12000,
-		image: '/img/wonton soup.png',
-		category: 'pangsit',
-		badge: 'Warm & Comfort',
-		badgeType: 'info',
-		spicyLevel: 'Kaldu Bening Hangat',
-		isFavorite: false,
-		desc: 'Pangsit isi ayam yang lembut, disajikan dalam kuah kaldu sapi bening gurih, hangat, dan nyaman di perut. Cocok buat cuaca dingin atau mood yang butuh pelukan rasa!'
-	},
-	{
 		id: 'udang-rambutan',
 		name: 'Udang Rambutan',
 		price: 12000,
@@ -104,28 +93,64 @@ export const menuItems = [
 		desc: 'Perpaduan udang segar dan keju meleleh dalam balutan renyah yang gurih. Sekali gigit, lumer di mulut - rasa mewah yang bikin jatuh cinta! Berisi 3 pcs.'
 	},
 	{
-		id: 'bakso-urat-keju-sambel-mercon',
-		name: 'Bakso Urat Keju Sambel Mercon',
-		price: 13000,
-		image: '/img/baso2.png',
-		category: 'bakso',
-		badge: 'Hot & Spicy',
-		badgeType: 'danger',
-		spicyLevel: 'Mercon Ekstrem',
+		id: 'dimsum-goreng-keju-lumer',
+		name: 'Dimsum Goreng Keju Lumer',
+		price: 15000,
+		image: '/img/dimsum-goreng-keju-lumer.png',
+		category: 'dimsum',
+		badge: 'Keju Lumer',
+		badgeType: 'warning',
+		spicyLevel: 'Gurih & Keju',
 		isFavorite: true,
-		desc: 'Bakso urat isi keju lumer, disiram sambel mercon khas Mamaw yang super pedas dan nendang! Cocok buat pencinta pedas ekstrem - siap-siap keringetan puas!'
+		desc: 'Dimsum goreng renyah dengan isian keju yang lumer dan gurih.'
 	},
 	{
-		id: 'bakso-urat-keju-chilli-oil',
-		name: 'Bakso Urat Keju Chilli Oil',
-		price: 13000,
-		image: '/img/baso1.png',
-		category: 'bakso',
-		badge: 'Aromatic Spice',
-		badgeType: 'primary',
-		spicyLevel: 'Chilli Oil Gurih',
+		id: 'dimsum-goreng-keju-lumer-chilli-oil',
+		name: 'Dimsum Goreng Keju Lumer Mix Chilli Oil',
+		price: 16000,
+		image: '/img/dimsum-goreng-keju-lumer-chilli-oil.png',
+		category: 'dimsum',
+		badge: 'Pedas Gurih',
+		badgeType: 'danger',
+		spicyLevel: 'Level 1-5',
 		isFavorite: false,
-		desc: 'Bakso urat berisi keju gurih yang meleleh di dalam, disajikan dengan minyak cabai aromatik racikan spesial Mamaw. Gurih, pedas, dan bikin pengen nambah!'
+		desc: 'Dimsum goreng keju lumer dengan chilli oil. Pilih level pedas 1-5 saat memesan.'
+	},
+	{
+		id: 'mix-platter',
+		name: 'Mix Platter',
+		price: 23500,
+		image: '/img/mix-platter.png',
+		category: 'camilan',
+		badge: 'Menu Baru',
+		badgeType: 'primary',
+		spicyLevel: 'Camilan Komplet',
+		isFavorite: true,
+		desc: 'Aneka camilan gurih dalam satu platter untuk dinikmati bersama.'
+	},
+	{
+		id: 'wonton-goreng-chilli-oil',
+		name: 'Wonton Goreng Chilli Oil',
+		price: 12000,
+		image: '/img/wonton-goreng-chilli-oil.png',
+		category: 'pangsit',
+		badge: 'Menu Baru',
+		badgeType: 'danger',
+		spicyLevel: 'Level 1-5',
+		isFavorite: false,
+		desc: 'Wonton goreng renyah dengan chilli oil. Pilih level pedas 1-5 saat memesan.'
+	},
+	{
+		id: 'lumpia-udang',
+		name: 'Lumpia Udang',
+		price: 12000,
+		image: '/img/lumpia-udang.png',
+		category: 'udang',
+		badge: 'Menu Baru',
+		badgeType: 'warning',
+		spicyLevel: 'Gurih & Renyah',
+		isFavorite: false,
+		desc: 'Lumpia udang goreng dengan kulit renyah dan isian gurih.'
 	}
 ];
 

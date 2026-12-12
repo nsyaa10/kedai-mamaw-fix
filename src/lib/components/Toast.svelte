@@ -1,11 +1,20 @@
 <script>
+	import { page } from '$app/state';
 	import { fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
-	import { toast, isCartOpen } from '#lib/stores/ui.js';
+	import { toast, isCartOpen, isMobileMenuOpen } from '#lib/stores/ui.js';
+	import { cartCount } from '#lib/stores/cart.js';
 	import { getTransitionDuration } from '#lib/utils/motion.js';
+
+	let isMenuCartBarVisible = $derived(
+		page.url.pathname === '/menu' &&
+			$cartCount > 0 &&
+			!$isMobileMenuOpen &&
+			!$isCartOpen
+	);
 </script>
 
-{#if $toast.isVisible && !$isCartOpen}
+{#if $toast.isVisible && !$isCartOpen && !isMenuCartBarVisible}
 	<div
 		class="toast-wrapper {$toast.type}"
 		role="status"

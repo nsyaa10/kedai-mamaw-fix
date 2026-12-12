@@ -323,6 +323,8 @@
 		color: var(--color-brand-dark);
 		line-height: 1.3;
 		margin: 0;
+		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 
 	.price-tag {
@@ -347,10 +349,7 @@
 		line-height: 1.55;
 		margin-bottom: 1.25rem;
 		flex-grow: 1;
-		display: -webkit-box;
-		-webkit-line-clamp: 3;
-		-webkit-box-orient: vertical;
-		overflow: hidden;
+		overflow-wrap: anywhere;
 	}
 
 	/* Actions */
